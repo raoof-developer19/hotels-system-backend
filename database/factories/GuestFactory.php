@@ -21,7 +21,7 @@ class GuestFactory extends Factory
             'passport_number' => $this->faker->optional()->bothify('??#######'),
             'date_of_birth' => $this->faker->optional()->dateTimeBetween('-80 years', '-18 years'),
             'preferences' => $this->faker->optional()->sentence(),
-            'total_stays' => $this->faker->numberBetween(0, 50),
+            'total_stays' => 0,
         ];
     }
 }

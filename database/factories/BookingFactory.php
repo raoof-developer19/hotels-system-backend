@@ -19,7 +19,7 @@ class BookingFactory extends Factory
         $totalPrice = $pricePerNight * $checkIn->diff($checkOut)->days * $totalRooms;
         $discount = $this->faker->optional(0.3)->randomFloat(2, 0, $totalPrice * 0.3);
         $finalPrice = $totalPrice - ($discount ?? 0);
-        
+
         return [
             'tenant_id' => Tenant::factory(),
             'hotel_id' => Hotel::factory(),
@@ -34,7 +34,7 @@ class BookingFactory extends Factory
             'final_price' => $finalPrice,
             'status' => $this->faker->randomElement(['pending', 'confirmed', 'checked_in', 'checked_out', 'cancelled']),
             'special_requests' => $this->faker->optional()->paragraph(),
-            'cancelled_at' => $this->faker->optional(0.1)->dateTimeBetween('now', '+30 days'),
+            'cancelled_at' => null,
         ];
     }
 }

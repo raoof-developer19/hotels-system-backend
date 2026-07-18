@@ -17,8 +17,8 @@ class RoomFactory extends Factory
             'room_type_id' => RoomType::factory(),
             'room_number' => $this->faker->unique()->bothify('##-###'),
             'floor' => $this->faker->randomElement(['Ground', '1st', '2nd', '3rd', '4th', '5th']),
-            'is_available' => $this->faker->boolean(80),
-            'is_clean' => $this->faker->boolean(90),
+            'is_available' => true,
+            'is_clean' => true,
             'notes' => $this->faker->optional()->sentence(),
         ];
     }

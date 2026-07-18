@@ -23,6 +23,9 @@ return new class extends Migration
             $table->text('preferences')->nullable();
             $table->integer('total_stays')->default(0);
             $table->timestamps();
+
+            // Add unique constraint for email per tenant
+            $table->unique(['tenant_id', 'email']);
         });
     }
 

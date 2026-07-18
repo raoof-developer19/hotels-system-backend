@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Booking extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
         'tenant_id',
         'hotel_id',
@@ -54,5 +57,20 @@ class Booking extends Model
     public function payments(): HasMany
     {
         return $this->hasMany(Payment::class);
+    }
+
+    public function canCancel(): bool
+    {
+        return in_array($this->status, ['pending', 'confirmed']);
+    }
+
+    public function canCheckIn(): bool
+    {
+        return in_array($this->status, ['pending', 'confirmed']);
+    }
+
+    public function canCheckOut(): bool
+    {
+        return $this->status === 'checked_in';
     }
 }

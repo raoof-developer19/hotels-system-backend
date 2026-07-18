@@ -18,9 +18,9 @@ class ReceiptFactory extends Factory
             'amount' => $this->faker->randomFloat(2, 50, 500),
             'bank_name' => $this->faker->optional()->company(),
             'transaction_reference' => $this->faker->optional()->bothify('TXN-####-####'),
-            'status' => $this->faker->randomElement(['pending', 'verified', 'rejected']),
-            'verified_at' => $this->faker->optional(0.6)->dateTimeBetween('-30 days', 'now'),
-            'admin_notes' => $this->faker->optional()->sentence(),
+            'status' => 'pending',
+            'verified_at' => null,
+            'admin_notes' => null,
         ];
     }
 }

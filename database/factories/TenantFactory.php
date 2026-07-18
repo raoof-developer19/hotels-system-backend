@@ -18,7 +18,7 @@ class TenantFactory extends Factory
             'address' => $this->faker->streetAddress(),
             'city' => $this->faker->city(),
             'country' => $this->faker->country(),
-            'tax_number' => $this->faker->optional()->taxId(),
+            'tax_number' => $this->faker->optional()->numerify('TAX########'),
             'logo' => null,
             'status' => $this->faker->randomElement(['pending', 'active', 'suspended', 'expired']),
             'trial_ends_at' => $this->faker->optional()->dateTimeBetween('now', '+30 days'),

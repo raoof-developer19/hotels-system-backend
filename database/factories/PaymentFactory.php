@@ -16,8 +16,8 @@ class PaymentFactory extends Factory
             'transaction_id' => 'TXN-' . $this->faker->unique()->bothify('##########'),
             'amount' => $this->faker->randomFloat(2, 50, 1000),
             'payment_method' => $this->faker->randomElement(['cash', 'credit_card', 'debit_card', 'bank_transfer', 'mobile_payment']),
-            'status' => $this->faker->randomElement(['pending', 'completed', 'failed', 'refunded']),
-            'paid_at' => $this->faker->optional(0.8)->dateTimeBetween('-30 days', 'now'),
+            'status' => 'pending',
+            'paid_at' => null,
             'notes' => $this->faker->optional()->sentence(),
         ];
     }

@@ -13,7 +13,7 @@ return new class extends Migration
             $table->string('company_name');
             $table->string('subdomain')->unique();
             $table->string('email')->unique();
-            $table->string('phone');
+            $table->string('phone')->nullable();
             $table->string('address')->nullable();
             $table->string('city')->nullable();
             $table->string('country')->nullable();

@@ -19,6 +19,8 @@ return new class extends Migration
             $table->boolean('is_clean')->default(true);
             $table->text('notes')->nullable();
             $table->timestamps();
+
+            $table->unique(['hotel_id', 'room_number']);
         });
     }
 

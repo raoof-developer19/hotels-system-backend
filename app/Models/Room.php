@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -9,6 +10,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Room extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
         'tenant_id',
         'hotel_id',
@@ -48,5 +51,11 @@ class Room extends Model
     public function bookingRooms(): HasMany
     {
         return $this->hasMany(BookingRoom::class);
+    }
+    public function bookings()
+    {
+        return $this->belongsToMany(\App\Models\Booking::class, 'booking_rooms')
+            ->withPivot('check_in_date', 'check_out_date', 'price_per_night')
+            ->withTimestamps();
     }
 }

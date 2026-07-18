@@ -22,7 +22,7 @@ class HotelFactory extends Factory
             'website' => $this->faker->optional()->url(),
             'description' => $this->faker->paragraphs(3, true),
             'logo' => null,
-            'is_active' => $this->faker->boolean(90),
+            'is_active' => true,
         ];
     }
 }
